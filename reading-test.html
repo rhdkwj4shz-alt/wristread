@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How fast do you really read? · Wristread</title>
+  <meta name="description" content="A two-minute reading test: read a short story normally, then one word at a time, a little faster each paragraph. Your result is your speed, how much you took in, and the speed that counts.">
+  <meta name="theme-color" content="#141729">
+  <meta property="og:title" content="How fast do you really read?">
+  <meta property="og:description" content="A two-minute test of speed and understanding, one word at a time. Nothing is sent anywhere.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rhdkwj4shz-alt.github.io/wristread/reading-test.html">
+  <meta property="og:image" content="https://rhdkwj4shz-alt.github.io/wristread/press/wristread-icon-1024.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="test-page">
+  <header>
+    <a class="crumb" href="./"><img src="favicon.png" alt="">Wristread</a>
+  </header>
+
+  <main>
+    <!-- 1. The start. -->
+    <section id="intro" class="step">
+      <h1>How fast do you really read?</h1>
+      <p class="line-lead">Two minutes, one short story, three questions.</p>
+      <ol class="how">
+        <li>Read the opening the way you always do, and press Done.</li>
+        <li>The story carries on one word at a time, starting at your own pace and a little faster each paragraph.</li>
+        <li>Three questions show how much you took in.</li>
+      </ol>
+      <p>Your result is your speed, how much of it you understood, and <strong>the speed that counts</strong>: the two together. Nothing you do here is sent anywhere.</p>
+      <p><button class="button" id="begin">Start reading</button></p>
+      <p class="small" id="sr-note">The one-word-at-a-time part is visual and doesn't work with a screen reader. Wristread's watch app reads aloud instead, with Read Along.</p>
+    </section>
+
+    <!-- 2. Read normally, timed. -->
+    <section id="normal" class="step" hidden>
+      <p class="kicker">Part 1 of 2 · Read it the way you always do</p>
+      <h2 id="story-title"></h2>
+      <p class="passage" id="opening"></p>
+      <p><button class="button" id="done-normal">Done</button></p>
+    </section>
+
+    <!-- 3. Ready for one word at a time. -->
+    <section id="ready" class="step" hidden>
+      <p class="kicker">Part 2 of 2 · One word at a time</p>
+      <h2>Now the story carries on, one word at a time.</h2>
+      <p>You read the opening at <strong id="natural-wpm"></strong> words a minute. The next three paragraphs get a little faster each time: <strong id="pace-list"></strong> words a minute.</p>
+      <p>Keep your eyes on the coral letter and let the words come to you. Tap the box, or press the space bar, to pause.</p>
+      <p><button class="button" id="go">Start</button></p>
+    </section>
+
+    <!-- 4. The flash. -->
+    <section id="flash" class="step" hidden>
+      <p class="kicker" id="flash-label" aria-live="polite"></p>
+      <div class="reader reader-test" id="reader" role="button" tabindex="0" aria-label="Pause or resume">
+        <div class="word" id="word" aria-hidden="true"></div>
+        <div class="paused" id="paused" hidden>Paused · tap to carry on</div>
+      </div>
+      <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+    </section>
+
+    <!-- 5. Questions. -->
+    <section id="quiz" class="step" hidden>
+      <p class="kicker" id="q-count"></p>
+      <h2 id="q-prompt"></h2>
+      <div class="options" id="q-options"></div>
+    </section>
+
+    <!-- 6. The result. -->
+    <section id="result" class="step" hidden>
+      <div class="card" id="card">
+        <p class="card-label">My reading speed</p>
+        <p class="card-number" id="card-wpm"></p>
+        <p class="card-sub">words a minute, one word at a time</p>
+        <div class="card-stats">
+          <div><strong id="card-right"></strong><span>understood</span></div>
+          <div><strong id="card-effective"></strong><span>the speed that counts</span></div>
+        </div>
+        <p class="card-normal" id="card-normal"></p>
+        <p class="card-brand">Wristread</p>
+      </div>
+
+      <p class="advice" id="advice"></p>
+      <ul class="steps" id="breakdown"></ul>
+      <p class="small">The speed that counts is your speed times how much you understood: <span id="effective-sum"></span>. It's the same honest measure Wristread uses on the watch.</p>
+
+      <p class="actions">
+        <button class="button" id="share">Share my result</button>
+        <button class="button button-quiet" id="again">Try another story</button>
+      </p>
+
+      <div class="panel wrist">
+        <h2>Take this to your wrist</h2>
+        <p>Wristread reads whole books on your Apple Watch this way, one word at a time, starting from your own pace. Turn the Digital Crown to go faster or slower. With Wristread Plus, put AirPods in and it reads to you. Free classics are built in, and you can bring your own EPUBs and articles.</p>
+        <p id="wrist-pace"></p>
+        <!-- The ct tag lets App Analytics count the test's downloads. -->
+        <p><a href="https://apps.apple.com/app/id6818735379?pt=129551659&amp;ct=readingtest"><picture>
+          <source srcset="app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+          <img src="app-store-badge-black.svg" alt="Download on the App Store" height="48"></picture></a></p>
+        <p class="small">Free to download, and reading books is free with no limit. Needs an Apple Watch with watchOS 27 or later. <a href="./">More about Wristread</a>.</p>
+      </div>
+    </section>
+
+    <div class="about">
+    <h2 class="about-h">About the test</h2>
+    <p class="small">Studies of reading one word at a time find that understanding holds up well at ordinary speeds, around 250 to 350 words a minute, and falls away above that. That's why this test starts at your own pace and asks questions, rather than handing you a headline number. Each word stays up a little longer at a comma, the end of a sentence or a long word, and a little less elsewhere, so the speed shown is the true average. The stories are original and short; a second go uses a different one.</p>
+    <p class="small">There are no cookies, analytics or trackers on this page. Your answers and your result stay in your browser.</p>
+    </div>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="./">Wristread</a>
+      <a href="./#help">Help</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="press.html">Press</a>
+    </nav>
+    <p>© 2026 Sean Henley.</p>
+    <p>Apple, Apple Watch, AirPods, Digital Crown and watchOS are trademarks of Apple Inc.</p>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // The address printed on the share card and in the share text. Change it to
+    // "wristread.com/reading-test" once wristread.com points at the site.
+    var ADDRESS = "rhdkwj4shz-alt.github.io/wristread/reading-test";
+    var URL_FULL = "https://rhdkwj4shz-alt.github.io/wristread/reading-test.html";
+
+    // Original stories. The opening is read normally and timed; each of the next three
+    // paragraphs is flashed a little faster and has one question, answered plainly in it.
+    var STORIES = [
+      {
+        title: "The Night Bus",
+        opening: "The last bus out of the city left at ten past midnight, and Mara had driven it for nine years. She knew her regulars by their stops rather than their names: the baker who got on at the bridge, the two nurses who slept against each other until the hospital, the student who always sat at the back with a book held close to the window light. Nobody talked much at that hour. The engine hummed, the heater ticked, and the dark streets went past like pages being turned.",
+        paragraphs: [
+          "One wet Thursday in November, the student did not get on. Mara noticed the empty seat at once, and was surprised by how much it bothered her. The next night the seat was empty again, and the night after that. On the fourth night she found a paperback wedged behind the cushion, its corner folded down at page two hundred and twelve. Inside the cover, in pencil, someone had written: if found, please finish it for me.",
+          "Mara was not much of a reader, but she kept the book in her bag and read a few pages at every red light. It was a long story about two sisters crossing a desert, and by the end of the week she was reading it in the depot before her shift as well. She worried about the sisters. She worried about the student. In the last chapter she found a second note tucked between the pages: thank you, now leave it for someone else.",
+          "So she did. She left it on the back seat, open at the first page, and watched in the mirror as a tired man in a suit picked it up, frowned, and began to read. Three months later the student got back on at her old stop, thinner and smiling, and explained that she had been in hospital. She asked whether anyone had found her book. Mara said it was still travelling, and that by her count it had been read by eleven people."
+        ],
+        questions: [
+          { prompt: "What did Mara find behind the seat cushion?", options: ["A bus ticket", "A paperback book", "A pair of gloves"], correct: 1 },
+          { prompt: "What was the book about?", options: ["Two sisters crossing a desert", "A sailor lost at sea", "A detective in Paris"], correct: 0 },
+          { prompt: "By Mara's count, how many people had read the book?", options: ["Three", "Nine", "Eleven"], correct: 2 }
+        ]
+      },
+      {
+        title: "The Clock Shop",
+        opening: "In a narrow street behind the market there was a clock shop with no sign above the door. Inside, a hundred clocks ticked on the walls, and none of them showed quite the same time. The owner, Mr Okafor, said that was deliberate. A shop where every clock agreed, he told his customers, would be a shop where nobody had to think. He was seventy-two, with steady hands and tired eyes, and that winter he decided that he needed an apprentice.",
+        paragraphs: [
+          "He put a card in the window asking for someone patient. Only one person answered it: a girl of sixteen named Ada Hart, who arrived with a shoebox full of broken watches she had collected from her neighbours. She had taken every one of them apart. She had not managed to put any of them back together, she admitted, but she knew exactly where each spring and wheel had come from. Mr Okafor hired her the same afternoon.",
+          "For the first month she was allowed only to listen. Mr Okafor would set a clock on the bench, start it, and ask her what was wrong. At first she heard nothing but ticking. By the third week she could hear a worn tooth as a tiny limp in the rhythm, and a dry pivot as a faint whisper. A good clockmaker, he told her, uses her ears long before her screwdriver.",
+          "In the spring his eyes grew worse, and Ada began doing the fine work while he listened beside her. Customers who came in that summer found the clocks still ticking at a hundred slightly different times. But above the door, at last, there was a sign. Ada had painted it herself, and it said: Okafor and Hart, Clockmakers. Mr Okafor said it was the first thing in the shop that had ever been exactly right."
+        ],
+        questions: [
+          { prompt: "What did Ada bring with her?", options: ["A shoebox of broken watches", "A letter from her school", "A set of tiny tools"], correct: 0 },
+          { prompt: "What was Ada allowed to do in her first month?", options: ["Only clean the clocks", "Only listen", "Only answer the door"], correct: 1 },
+          { prompt: "What did the new sign say?", options: ["The Listening Shop", "Hart's Clocks", "Okafor and Hart, Clockmakers"], correct: 2 }
+        ]
+      }
+    ];
+
+    // The watch app's timing (Shared/Reading.swift): long words, clause marks, sentence ends
+    // and paragraph ends weigh more, and durations are divided by the mean weight so the
+    // speed shown is the true average.
+    var SENTENCE = 2.1, CLAUSE = 1.5, PARAGRAPH = 2.6;
+    var STEPS = [1, 1.25, 1.5];
+
+    var $ = function (id) { return document.getElementById(id); };
+    var state = {};
+    var storyIndex = -1;
+    try { storyIndex = parseInt(localStorage.getItem("wristread.test.story") || "-1", 10); } catch (e) {}
+
+    function show(id) {
+      ["intro", "normal", "ready", "flash", "quiz", "result"].forEach(function (s) { $(s).hidden = s !== id; });
+      // The notes below the test only on the first and last screens, so nothing distracts in between.
+      document.body.classList.toggle("busy", id !== "intro" && id !== "result");
+      window.scrollTo(0, 0);
+    }
+
+    function words(text) { return text.split(/\s+/).filter(Boolean); }
+    function letters(word) { return word.replace(/[^\p{L}\p{N}]/gu, "").length; }
+    function round10(n) { return Math.round(n / 10) * 10; }
+    function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
+
+    function weight(word, last) {
+      var w = 1, n = letters(word);
+      if (n > 7) w += Math.min(n - 7, 8) * 0.07;
+      var bare = word.replace(/["'”’)\]]+$/u, "");
+      if (/[.!?]$/.test(bare)) w = Math.max(w, SENTENCE);
+      else if (/[,;:—–]$/.test(bare)) w = Math.max(w, CLAUSE);
+      if (last) w = Math.max(w, PARAGRAPH);
+      return w;
+    }
+
+    // Each word placed so its focus letter sits on the guide line, as on the watch.
+    function pivot(word) {
+      var lead = (word.match(/^[^\p{L}\p{N}]*/u) || [""])[0].length;
+      var n = letters(word);
+      return lead + (n <= 1 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : n <= 13 ? 3 : 4);
+    }
+
+    function place(word) {
+      var el = $("word"), i = pivot(word);
+      el.textContent = "";
+      var before = document.createElement("span"), focus = document.createElement("span"), after = document.createElement("span");
+      before.textContent = word.slice(0, i);
+      focus.textContent = word.charAt(i);
+      focus.className = "pivot";
+      after.textContent = word.slice(i + 1);
+      el.append(before, focus, after);
+      var line = el.parentNode.clientWidth * 0.38;
+      el.style.paddingLeft = Math.max(0, line - before.offsetWidth - focus.offsetWidth / 2) + "px";
+    }
+
+    // 1 → 2: a fresh story each go.
+    $("begin").onclick = function () { start(); };
+    $("again").onclick = function () { start(); };
+
+    function start() {
+      storyIndex = (Math.max(storyIndex, -1) + 1) % STORIES.length;
+      try { localStorage.setItem("wristread.test.story", String(storyIndex)); } catch (e) {}
+      var story = STORIES[storyIndex];
+      state = { story: story, answers: [], paces: [], startedAt: performance.now() };
+      $("story-title").textContent = story.title;
+      $("opening").textContent = story.opening;
+      show("normal");
+      state.startedAt = performance.now();
+    }
+
+    // 2 → 3: the natural pace, and the three paces that follow from it.
+    $("done-normal").onclick = function () {
+      var minutes = Math.max(performance.now() - state.startedAt, 1000) / 60000;
+      var natural = clamp(Math.round(words(state.story.opening).length / minutes), 60, 1500);
+      // Where the watch would start you: a little above natural pace, within the comfortable band.
+      var first = clamp(round10(natural * 1.1), 150, 450);
+      state.natural = natural;
+      state.paces = STEPS.map(function (s) { return round10(first * s); });
+      $("natural-wpm").textContent = natural;
+      $("pace-list").textContent = state.paces.join(", then ");
+      show("ready");
+    };
+
+    // 4. The flash: one paragraph at each pace, with a short breath between them.
+    $("go").onclick = function () {
+      var plan = [];
+      state.story.paragraphs.forEach(function (text, p) {
+        var ws = words(text);
+        var weights = ws.map(function (w, i) { return weight(w, i === ws.length - 1); });
+        var mean = weights.reduce(function (a, b) { return a + b; }, 0) / weights.length;
+        var base = 60000 / state.paces[p];
+        ws.forEach(function (w, i) { plan.push({ word: w, ms: base * weights[i] / mean, para: p, first: i === 0 }); });
+      });
+      state.plan = plan;
+      state.at = 0;
+      state.paused = false;
+      state.total = plan.length;
+      show("flash");
+      $("paused").hidden = true;
+      $("meter-fill").style.width = "0";
+      $("word").textContent = "";
+      label(0);
+      $("reader").focus({ preventScroll: true });
+      state.timer = setTimeout(tick, 900);
+    };
+
+    function label(p) {
+      $("flash-label").textContent = "Paragraph " + (p + 1) + " of 3 · " + state.paces[p] + " words a minute";
+    }
+
+    function tick() {
+      if (state.paused) return;
+      if (state.at >= state.plan.length) { finishFlash(); return; }
+      var item = state.plan[state.at];
+      if (item.first && item.para > 0 && !item.announced) {
+        // Between paragraphs: say the new pace, then carry on.
+        item.announced = true;
+        label(item.para);
+        $("word").textContent = "";
+        state.timer = setTimeout(tick, 1100);
+        return;
+      }
+      place(item.word);
+      state.at += 1;
+      $("meter-fill").style.width = (100 * state.at / state.total) + "%";
+      state.timer = setTimeout(tick, item.ms);
+    }
+
+    function togglePause() {
+      if ($("flash").hidden) return;
+      state.paused = !state.paused;
+      $("paused").hidden = !state.paused;
+      clearTimeout(state.timer);
+      if (!state.paused) {
+        // Step back to the start of the sentence, as the watch does after a pause.
+        var i = Math.max(state.at - 1, 0);
+        while (i > 0 && !/[.!?]["'”’]?$/.test(state.plan[i - 1].word) && !state.plan[i].first) i -= 1;
+        state.at = i;
+        state.timer = setTimeout(tick, 500);
+      }
+    }
+
+    $("reader").onclick = togglePause;
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === " " || e.key === "Enter") && !$("flash").hidden) { e.preventDefault(); togglePause(); }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !$("flash").hidden && !state.paused) togglePause();
+    });
+
+    function finishFlash() {
+      $("word").textContent = "";
+      setTimeout(function () { ask(0); }, 400);
+    }
+
+    // 5. One question for each paragraph.
+    function ask(n) {
+      var q = state.story.questions[n];
+      $("q-count").textContent = "Question " + (n + 1) + " of 3";
+      $("q-prompt").textContent = q.prompt;
+      var box = $("q-options");
+      box.textContent = "";
+      q.options.forEach(function (option, i) {
+        var b = document.createElement("button");
+        b.className = "option";
+        b.textContent = option;
+        b.onclick = function () {
+          state.answers.push(i);
+          if (n + 1 < state.story.questions.length) ask(n + 1); else result();
+        };
+        box.appendChild(b);
+      });
+      show("quiz");
+    }
+
+    // 6. The result.
+    function result() {
+      var story = state.story;
+      var marks = story.questions.map(function (q, i) { return state.answers[i] === q.correct; });
+      var right = marks.filter(Boolean).length;
+      // The true average over the three paragraphs: all their words over all their time.
+      var count = 0, minutes = 0;
+      story.paragraphs.forEach(function (t, i) { var n = words(t).length; count += n; minutes += n / state.paces[i]; });
+      var wpm = Math.round(count / minutes);
+      var effective = Math.round(wpm * right / 3);
+      state.result = { wpm: wpm, right: right, effective: effective };
+
+      $("card-wpm").innerHTML = pivoted(String(wpm));
+      $("card-right").textContent = right + " of 3";
+      $("card-effective").textContent = effective;
+      $("card-normal").textContent = "Reading normally: " + state.natural + " words a minute";
+      $("effective-sum").textContent = wpm + " × " + right + "/3 = " + effective;
+
+      var list = $("breakdown");
+      list.textContent = "";
+      marks.forEach(function (ok, i) {
+        var li = document.createElement("li");
+        li.className = ok ? "ok" : "miss";
+        li.textContent = state.paces[i] + " words a minute: " + (ok ? "understood" : "slipped past");
+        list.appendChild(li);
+      });
+
+      $("advice").textContent = advice(marks);
+      var start = state.paces[0];
+      // The fastest pace reached before anything slipped past.
+      var held = 0;
+      for (var i = 0; i < marks.length && marks[i]; i++) held = state.paces[i];
+      var suggest = held ? clamp(held, 150, 450) : clamp(round10(start * 0.9), 150, 450);
+      $("wrist-pace").innerHTML = "Your result suggests starting at about <strong>" + suggest + " words a minute</strong>. The watch finds its own starting pace in a short introduction, and the iPhone app has this test too.";
+      show("result");
+    }
+
+    function pivoted(number) {
+      var p = Math.floor((number.length - 1) / 2);
+      return number.slice(0, p) + '<span class="pivot">' + number.charAt(p) + "</span>" + number.slice(p + 1);
+    }
+
+    function advice(marks) {
+      var p = state.paces;
+      if (marks[0] && marks[1] && marks[2]) {
+        return "You followed it all the way to " + p[2] + " words a minute. That's quick; most people read comfortably at 250 to 350 one word at a time.";
+      }
+      if (!marks[0] && !marks[1] && !marks[2]) {
+        return "It all slipped past this time. One word at a time takes a minute to get used to. Try another story; it often goes better on a second go.";
+      }
+      if (marks[0] && !marks[2]) {
+        var held = marks[1] ? p[1] : p[0];
+        return "Your understanding held up to about " + held + " words a minute, then some of it slipped past. That's the usual pattern: speed is only worth having while you're still taking it in.";
+      }
+      if (!marks[0] && marks[2]) {
+        return "The first paragraph slipped past, then you settled in. One word at a time often takes a paragraph to get used to.";
+      }
+      return "You understood " + marks.filter(Boolean).length + " of 3. A slightly calmer pace usually helps more than it costs.";
+    }
+
+    // Sharing: the card drawn as an image, shared where the browser can, saved where it can't.
+    $("share").onclick = function () {
+      var r = state.result;
+      var text = "I read " + r.wpm + " words a minute, one word at a time, and understood " + r.right + " of 3. How fast do you really read?";
+      draw(function (blob) {
+        var file = blob && new File([blob], "my-reading-speed.png", { type: "image/png" });
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: text + " " + URL_FULL }).catch(function () {});
+        } else if (navigator.share) {
+          navigator.share({ text: text, url: URL_FULL }).catch(function () {});
+        } else if (blob) {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "my-reading-speed.png";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        }
+      });
+    };
+
+    function draw(done) {
+      var r = state.result, W = 1080, H = 1350;
+      var c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      var g = c.getContext("2d");
+      var bg = g.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#1a1c33"); bg.addColorStop(1, "#0d0d1a");
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      var serif = 'ui-serif, "New York", Georgia, serif';
+      var sans = '-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
+      var round = 'ui-rounded, "SF Pro Rounded", -apple-system, "Helvetica Neue", Arial, sans-serif';
+      g.textAlign = "center"; g.textBaseline = "alphabetic";
+
+      g.fillStyle = "#f56b54";
+      g.font = "600 34px " + sans;
+      spaced(g, "MY READING SPEED", W / 2, 250, 7);
+
+      // The number between the reader's rules, its middle figure in coral.
+      var y = 560, s = String(r.wpm), p = Math.floor((s.length - 1) / 2);
+      g.font = "600 260px " + round;
+      var widths = s.split("").map(function (ch) { return g.measureText(ch).width; });
+      var total = widths.reduce(function (a, b) { return a + b; }, 0);
+      var x = W / 2 - total / 2;
+      g.textAlign = "left";
+      s.split("").forEach(function (ch, i) { g.fillStyle = i === p ? "#f56b54" : "#ffffff"; g.fillText(ch, x, y); x += widths[i]; });
+      g.textAlign = "center";
+      rule(g, W, 320, true); rule(g, W, 610, false);
+
+      g.fillStyle = "rgba(255,255,255,0.72)";
+      g.font = "500 40px " + sans;
+      g.fillText("words a minute, one word at a time", W / 2, 690);
+
+      g.fillStyle = "rgba(255,255,255,0.2)";
+      g.fillRect(W / 2, 780, 2, 120);
+      stat(g, r.right + " of 3", "understood", W / 4 + 20, 840);
+      stat(g, String(r.effective), "the speed that counts", 3 * W / 4 - 20, 840);
+
+      g.fillStyle = "rgba(255,255,255,0.6)";
+      g.font = "400 34px " + sans;
+      g.fillText("Reading normally: " + state.natural + " words a minute", W / 2, 1000);
+
+      g.fillStyle = "rgba(255,255,255,0.75)";
+      g.font = "600 46px " + serif;
+      g.fillText("Wristread", W / 2, 1180);
+      g.fillStyle = "rgba(255,255,255,0.5)";
+      g.font = "400 30px " + sans;
+      g.fillText("Try it: " + ADDRESS, W / 2, 1235);
+
+      c.toBlob(done, "image/png");
+
+      function rule(g, W, y, top) {
+        g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(140, y, W - 280, 2);
+        g.fillStyle = "rgba(255,255,255,0.32)"; g.fillRect(W / 2 - 1, top ? y : y - 22, 2, 22);
+      }
+      function stat(g, value, label, cx, cy) {
+        g.fillStyle = "#ffffff"; g.font = "600 64px " + round; g.fillText(value, cx, cy);
+        g.fillStyle = "rgba(255,255,255,0.6)"; g.font = "400 32px " + sans; g.fillText(label, cx, cy + 52);
+      }
+      function spaced(g, text, cx, cy, gap) {
+        var w = g.measureText(text).width + gap * (text.length - 1), xx = cx - w / 2;
+        g.textAlign = "left";
+        text.split("").forEach(function (ch) { g.fillText(ch, xx, cy); xx += g.measureText(ch).width + gap; });
+        g.textAlign = "center";
+      }
+    }
+  })();
+  </script>
+</body>
+</html>

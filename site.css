@@ -121,6 +121,61 @@ details > p, details > ul { margin-top: 0; }
 .icon-row img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
 .icon-row p { margin: 0; }
 
+/* The reading test. */
+.test-page main { min-height: 60vh; }
+.test-page h1 { font-size: 40px; line-height: 1.12; margin: 36px 0 8px; letter-spacing: -0.01em; }
+button.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.button-quiet { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.button-quiet:hover { background: var(--accent); color: var(--bg); }
+.how { padding-left: 1.3em; }
+.how li { margin-bottom: 8px; }
+.kicker { color: var(--accent); font-weight: 600; font-size: 15px; margin: 36px 0 4px; }
+.passage { font-family: ui-serif, "New York", Georgia, serif; font-size: 21px; line-height: 1.6; }
+.reader-test { height: 168px; max-width: none; margin: 18px 0 14px; cursor: pointer; outline: none; }
+.reader-test:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.reader-test .word { font-size: 46px; }
+.reader-test .paused {
+  position: absolute; inset: auto 0 14px; text-align: center; color: #a7a6b3; font-size: 14px;
+}
+.meter { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.meter div { height: 100%; width: 0; background: var(--accent); transition: width 0.2s linear; }
+.options { display: grid; gap: 10px; margin-top: 18px; }
+.option {
+  text-align: left; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; cursor: pointer;
+}
+.option:hover, .option:focus-visible { border-color: var(--accent); outline: none; }
+.card {
+  margin: 36px auto 20px; max-width: 380px; padding: 30px 26px 22px; border-radius: 30px;
+  background: linear-gradient(#1a1c33, #0d0d1a); color: #fff; text-align: center;
+}
+.card p { color: inherit; margin: 0; }
+.card-label { color: #f56b54 !important; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.card-number {
+  font: 600 84px/1.15 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-variant-numeric: tabular-nums;
+  margin: 14px 0 4px !important; padding: 6px 0;
+  border-top: 1px solid rgba(255,255,255,0.18); border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+.card-number .pivot { color: #f56b54; }
+.card-sub { color: rgba(255,255,255,0.72) !important; font-weight: 500; }
+.card-stats { display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0 14px; }
+.card-stats div + div { border-left: 1px solid rgba(255,255,255,0.2); }
+.card-stats strong { display: block; font: 600 24px ui-rounded, -apple-system, sans-serif; }
+.card-stats span { font-size: 13px; color: rgba(255,255,255,0.6); }
+.card-normal { font-size: 14px; color: rgba(255,255,255,0.6) !important; }
+.card-brand { margin-top: 14px !important; font-family: ui-serif, "New York", Georgia, serif; font-weight: 600; color: rgba(255,255,255,0.7) !important; }
+.advice { font-size: 19px; text-align: center; }
+.steps { list-style: none; padding: 0; max-width: 380px; margin: 16px auto; }
+.steps li { padding: 8px 0 8px 30px; border-bottom: 1px solid var(--line); margin: 0; position: relative; }
+.steps li::before { position: absolute; left: 4px; font-weight: 700; }
+.steps li.ok::before { content: "✓"; color: #3f9a62; }
+.steps li.miss::before { content: "–"; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 24px 0 36px; }
+.wrist { padding: 4px 22px 10px; }
+.wrist h2 { margin-top: 22px; }
+.about-h { font-size: 21px; margin-top: 64px; }
+.busy .about { display: none; }
+
 footer { padding-top: 48px; padding-bottom: 56px; color: var(--muted); font-size: 14px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
 footer nav a { color: var(--muted); }
@@ -142,4 +197,8 @@ header .crumb img { width: 28px; height: 28px; border-radius: 7px; }
   h2 { font-size: 25px; }
   .facts { grid-template-columns: 1fr; gap: 2px; }
   .facts dd { margin-bottom: 10px; }
+  .test-page h1 { font-size: 32px; }
+  .reader-test { height: 140px; }
+  .reader-test .word { font-size: 38px; }
+  .passage { font-size: 19px; }
 }
