@@ -59,6 +59,12 @@ main, header, footer { max-width: 680px; margin: 0 auto; padding: 0 20px; }
 .badge-link { color: var(--accent); border-color: var(--accent); text-decoration: none; font-weight: 600; }
 .badge-link:hover { background: var(--accent); color: var(--bg); }
 
+/* The trailer: 18 seconds, no sound, plays only when asked. */
+.trailer {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 28px auto 0;
+  background: #0b0d18; border-radius: 22px;
+}
+
 /* The reader in miniature: one word on the guide line, its focus letter held still. */
 .reader {
   position: relative; margin: 36px auto 8px; max-width: 420px; height: 128px;
